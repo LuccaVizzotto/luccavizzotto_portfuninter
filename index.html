@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Lucca - Uninter</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            line-height: 1.6;
+            background-color: #f8f9fa;
+        }
+
+        /* NAVEGAÇÃO */
+        .menu_nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, #4b5181 0%, #693999 100%);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .menu_nav.scroll {
+            padding: 0.5rem 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-b a {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-b a:hover {
+            transform: scale(1.05);
+        }
+
+        .linksnav {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .linknav {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .linknav:hover,
+        .linknav.atv {
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .linknav::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: white;
+            transition: width 0.3s ease;
+        }
+
+        .linknav.atv::after,
+        .linknav:hover::after {
+            width: 100%;
+        }
+
+        /* Menu interativo */
+        .menualter {
+            display: none;
+            flex-direction: column;
+            background: none;
+            border: none;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .menualter span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .menualter.active span:nth-child(1) {
+            transform: rotate(45deg) translate(10px, 10px);
+        }
+
+        .menualter.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menualter.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        @media (max-width: 768px) {
+            .menualter {
+                display: flex;
+            }
+
+            .linksnav {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                flex-direction: column;
+                gap: 0;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+            }
+
+            .linksnav.active {
+                max-height: 300px;
+            }
+
+            .linksnav li {
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+                padding: 1rem 2rem;
+            }
+
+            .linknav::after {
+                display: none;
+            }
+        }
+
+        .section {
+            padding: 80px 2rem;
+            margin-top: 60px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .titulo_se {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: #667eea;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .titulo_se::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        /* Título + destaque */
+        .sectitulo {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 120px 2rem;
+            margin-top: 0;
+        }
+
+        .titulo {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .destaque {
+            background: linear-gradient(120deg, #fff, #f0f0f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .meusubt {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .descricao {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.85;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .dstq {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+
+        /* Botões usados */
+        .botao {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        .botao-prim {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .botao-prim:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .botao-sec {
+            background: white;
+            color: #667eea;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .botao-sec:hover {
+            transform: translateY(-2px);
+            background: #f0f0f0;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .botao-submit {
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        /* Formação - Empregos */
+        .ltempo {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .ltempo::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(180deg, #667eea, #764ba2);
+        }
+
+        .ltempo-item {
+            margin-bottom: 3rem;
+            width: 45%;
+        }
+
+        .ltempo-item:nth-child(even) {
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .ltempo-item:nth-child(odd) {
+            margin-right: auto;
+        }
+
+        .ltempo-item::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: white;
+            border: 3px solid #667eea;
+            border-radius: 50%;
+            margin-top: 0.5rem;
+        }
+
+        .ltempo-item {
+            position: relative;
+        }
+
+        .ltempo-d {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .ltempo-cont {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .ltempo-cont:hover {
+            box-shadow: 0 4px 20px rgba(102, 126, 234, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .ltempo-t {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .ltempo-inst {
+            font-size: 0.95rem;
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .ltempo-desc {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 768px) {
+            .ltempo::before {
+                left: 20px;
+            }
+
+            .ltempo-item {
+                width: calc(100% - 50px);
+                margin-left: 0 !important;
+                text-align: left !important;
+            }
+
+            .ltempo-item::before {
+                left: 20px;
+            }
+        }
+
+        /* Grid da seção Portfolio */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .portfolio-item {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .portfolio-img {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #667eea20, #764ba220);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .portfolio-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .portfolio-item:hover .portfolio-img img {
+            transform: scale(1.1);
+        }
+
+        .portfolio-info {
+            padding: 1.5rem;
+        }
+
+        .portfolio-titulo {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: #333;
+        }
+
+        .portfolio-descricao {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .portfolio-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Itens do formulário e seção de contato */
+        .contato-cont {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .contato-leg {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .contato-desc {
+            color: #666;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .contato-detalhe {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contato-item {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .contato-ico {
+            font-size: 2rem;
+            min-width: 50px;
+        }
+
+        .contato-item h4 {
+            color: #333;
+            margin-bottom: 0.3rem;
+        }
+
+        .contato-item a,
+        .contato-item p {
+            color: #667eea;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contato-item a:hover {
+            color: #764ba2;
+        }
+
+        /* Estilização do formulário */
+        .contato-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .grupoform {
+            margin-bottom: 1.5rem;
+        }
+
+        .grupoform label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .grupoform input,
+        .grupoform textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .grupoform input:focus,
+        .grupoform textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .grupoform textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .msgform {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 5px;
+            display: none;
+            font-weight: 600;
+        }
+
+        .msgform.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        .msgform.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .contato-cont {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Rodapé do site */
+        .rodape {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .rodape p {
+            margin-bottom: 1rem;
+        }
+
+        .links_social {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .links_social a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .links_social a:hover {
+            color: #667eea;
+        }
+
+        /* Parte de animações */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .titulo {
+                font-size: 2.5rem;
+            }
+
+            .titulo_se {
+                font-size: 2rem;
+            }
+
+            .dstq {
+                flex-direction: column;
+            }
+
+            .botao {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Menu Navegação -->
+    <nav class="menu_nav" id="MenuNav">
+        <div class="nav-container">
+            <div class="nav-b">
+                <a href="#sobre-mim">Lucca Vizzotto</a>
+            </div>
+            <button class="menualter" id="menu_t">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="linksnav" id="links_nav">
+                <li><a href="#sobre-mim" class="linknav active">Sobre Mim</a></li>
+                <li><a href="#formacao" class="linknav">Formação</a></li>
+                <li><a href="#portfolio" class="linknav">Portfólio</a></li>
+                <li><a href="#contato" class="linknav">Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Sobre Mim -->
+    <section id="sobre-mim" class="section sectitulo">
+        <div class="container">
+            <div class="cntd">
+                <h1 class="titulo">Portfólio - <span class="destaque">Lucca Vizzotto</span></h1>
+                <p class="meusubt">Analista de Suporte e Estudante de Análise e Desenvolvimento de Sistemas</p>
+                <p class="descricao">
+                    Buscando elevar meus conhecimentos na área de desenvolvimento web e programação no geral. 
+                    Com conhecimento em desenvolvimento web e suporte técnico, busco me atualizar constantemente e me preparar para o
+                    mercado de desenvolvimento.
+                </p>
+                <div class="dstq">
+                    <a href="#portfolio" class="botao botao-prim">Ver Projetos</a>
+                    <a href="#formacao" class="botao botao-sec">Minha Formação</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formação -->
+    <section id="formacao" class="section formacao-section">
+        <div class="container">
+            <h2 class="titulo_se">Formação</h2>
+            <div class="ltempo">
+                <div class="ltempo-item">
+                    <div class="ltempo-d">2021 – 2025</div>
+                    <div class="ltempo-cont">
+                        <h3 class="ltempo-t">Tecnólogo em Análise e Desenvolvimento de Sistemas</h3>
+                        <p class="ltempo-inst">Uninter</p>
+                        <p class="ltempo-desc">
+                            Cursando atualmente Análise e Desenvolvimento de sistemas na Universidade Uninter, 
+                            adquirindo competências em desenvolvimento web, banco de dados e engenharia de software.
+                        </p>
+                    </div>
+                </div>
+                <div class="ltempo-item">
+                    <div class="ltempo-d">2023 - Presente</div>
+                    <div class="ltempo-cont">
+                        <h3 class="ltempo-t">Analista de Suporte</h3>
+                        <p class="ltempo-inst">Tmaster Tecnologia</p>
+                        <p class="ltempo-desc">
+                            Dois anos de experiência na área de suporte técnico, com foco em resolução de problemas 
+                            relacionados ao Microsoft Office, Windows, webmail, impressoras, CCTV, telefonia VoIP e redes de computadores.
+                        </p>
+                    </div>
+                </div>
+                <div class="ltempo-item">
+                    <div class="ltempo-d">Em andamento</div>
+                    <div class="ltempo-cont">
+                        <h3 class="ltempo-t">The Complete Full-Stack Web Development Bootcamp</h3>
+                        <p class="ltempo-inst">Udemy</p>
+                        <p class="ltempo-desc">
+                            Curso complementar de Desenvolvimento Web (HTML, CSS, JavaScript), na plataforma Udemy, 
+                            aprofundando conhecimentos em web development com tecnologias modernas.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfólio / Trabalhos - Infelizmente não tenho exemplos nem os códigos originais de ambos os projetos, 
+    por isso deixei apenas o nome e uma breve descrição.-->
+    <section id="portfolio" class="section portfolio-section">
+        <div class="container">
+            <h2 class="titulo_se">Portfólio</h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <div class="portfolio-img">
+                        <div style="font-size: 4rem; color: #667eea;">📚</div>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3 class="portfolio-titulo">Sistema de Estudo</h3>
+                        <p class="portfolio-descricao">
+                            Página em HTML e CSS contendo conteúdos pertinentes a provas e trabalhos do Ensino Médio.
+                        </p>
+                        <div class="portfolio-tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item">
+                    <div class="portfolio-img">
+                        <div style="font-size: 4rem; color: #764ba2;">🛒</div>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3 class="portfolio-titulo">Sistema de Mercado</h3>
+                        <p class="portfolio-descricao">
+                            Sistema básico de mercado, contando com itens / carrinho (para adicionar itens) e 
+                            valor total da compra. Desenvolvido em grupo no Ensino Médio.
+                        </p>
+                        <div class="portfolio-tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+                            <span class="tag">PHP</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" class="secao contato-sec">
+        <div class="container">
+            <h2 class="titulo_se">Contato</h2>
+            <div class="contato-cont">
+                <div class="contato-info">
+                    <h3 class="contato-leg">Para mais informações, entre em contato comigo!</h3>
+                    <p class="contato-desc">
+                        Qualquer dúvida referente às informações acima, sinta-se à vontade para entrar em contato.
+                        Toda e qualquer conexão na área já é de grande ajuda. Preencha o formulário ao lado com o seu
+                        nome, e-mail, o assunto que deseja conversar e é só digitar sua mensagem e enviar! 
+                    </p>
+                    <div class="contato-detalhe">
+                        <div class="contato-item">
+                            <div class="contato-ico">📧</div>
+                            <div>
+                                <h4>Email</h4>
+                                <a href="mailto:luccavizzotto@gmail.com">vizz.lucca@outlook.com</a>
+                            </div>
+                        </div>
+                        <div class="contato-item">
+                            <div class="contato-ico">📱</div>
+                            <div>
+                                <h4>Telefone</h4>
+                                <a href="tel:+5511965709437">+55 (11) 96492-0156</a>
+                            </div>
+                        </div>
+                        <div class="contato-item">
+                            <div class="contato-ico">📍</div>
+                            <div>
+                                <h4>Localização</h4>
+                                <p>São Paulo, Brasil</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <form class="contato-form" id="contatoForm">
+                    <div class="grupoform">
+                        <label for="nome">Nome</label>
+                        <input type="text" id="nome" name="nome" required placeholder="Nome completo">
+                    </div>
+                    <div class="grupoform">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required placeholder="email@exemplo.com">
+                    </div>
+                    <div class="grupoform">
+                        <label for="assunto">Assunto</label>
+                        <input type="text" id="assunto" name="assunto" required placeholder="Assunto da mensagem">
+                    </div>
+                    <div class="grupoform">
+                        <label for="mensagem">Mensagem</label>
+                        <textarea id="mensagem" name="mensagem" required placeholder="Escreva sua mensagem aqui..."></textarea>
+                    </div>
+                    <button type="submit" class="botao botao-prim botao-submit">Enviar Mensagem</button>
+                    <div class="msgform" id="msg_Form"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé  -->
+    <footer class="rodape">
+        <div class="container">
+            <p>&copy; 2025 Lucca Vizzotto. Todos os direitos reservados.</p>
+            <div class="links_social">
+                <a href="https://github.com/LuccaVizzotto" aria-label="GitHub">GitHub</a> <!--Não uso-->
+                <a href="https://www.linkedin.com/in/vizzottolucca" aria-label="LinkedIn">LinkedIn</a>
+                <a href="mailto:luccavizzotto@gmail.com" aria-label="Email">Email</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu e navegação
+        const MenuNav = document.getElementById('MenuNav');
+        const menu_t = document.getElementById('menu_t');
+        const links_nav = document.getElementById('links_nav');
+        const itensNav = document.querySelectorAll('.linknav');
+
+        // Menu responsivo
+        menu_t.addEventListener('click', () => {
+            menu_t.classList.toggle('active');
+            links_nav.classList.toggle('active');
+        });
+
+        // Fechar menu ao clicar em algum link
+        itensNav.forEach(link => {
+            link.addEventListener('click', () => {
+                menu_t.classList.remove('active');
+                links_nav.classList.remove('active');
+            });
+        });
+
+        // Ativar link do menu ao usar o scroll do mouse
+        window.addEventListener('scroll', () => {
+            const secoes = document.querySelectorAll('section');
+            let current = '';
+
+            secoes.forEach(section => {
+                const topsecao = section.offsetTop;
+                const alt_secao = section.clientHeight;
+                if (pageYOffset >= topsecao - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            itensNav.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Estilo do scroll no menu
+            if (window.scrollY > 50) {
+                MenuNav.classList.add('scrolled');
+            } else {
+                MenuNav.classList.remove('scrolled');
+            }
+        });
+
+        // Validação e envio do formulário
+        const contatoForm = document.getElementById('contatoForm');
+        const msg_Form = document.getElementById('msg_Form');
+
+        contatoForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Obter valores do formulário
+            const nome = document.getElementById('nome').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const assunto = document.getElementById('assunto').value.trim();
+            const mensagem = document.getElementById('mensagem').value.trim();
+
+            // Resetar a mensagem anterior
+            msg_Form.classList.remove('success', 'error');
+            msg_Form.textContent = '';
+
+            // Validação de campos vazios do formulário
+            if (!nome || !email || !assunto || !mensagem) {
+                msg_Form.textContent = 'Preencha todos os campos!';
+                msg_Form.classList.add('error');
+                return;
+            }
+
+            // Validação do endereço de e-mail
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                msg_Form.textContent = 'Insira um e-mail válido!';
+                msg_Form.classList.add('error');
+                return;
+            }
+
+            // Validação de comprimento do nome (pelo menos 3 caracteres)
+            if (nome.length < 3) {
+                msg_Form.textContent = 'O nome deve ter pelo menos 3 caracteres!';
+                msg_Form.classList.add('error');
+                return;
+            }
+            // Validação do assunto (pelo menos 5 caracteres para validar o assunto)
+            if (assunto.length < 5) {
+                msg_Form.textContent = 'O assunto deve ter pelo menos 5 caracteres!';
+                msg_Form.classList.add('error');
+                return;
+            }
+            // Validação da mensagem (coloquei 8 caracteres para que mensagem faça o mínimo de sentido)
+            if (mensagem.length < 8) {
+                msg_Form.textContent = 'A mensagem deve ter pelo menos 8 caracteres!';
+                msg_Form.classList.add('error');
+                return;
+            }
+
+            // Se o conteúdo for válido aí será simulado o envio 
+            msg_Form.textContent = '⏳ Enviando mensagem...';
+            msg_Form.classList.add('success');
+            msg_Form.style.background = '#cce5ff';
+            msg_Form.style.color = '#004085';
+
+            // Simular envio das informações
+            setTimeout(() => {
+                msg_Form.textContent = '✅ Mensagem enviada com sucesso! Obrigado por entrar em contato, ' + nome + '!';
+                msg_Form.classList.remove('error');
+                msg_Form.classList.add('success');
+                msg_Form.style.background = '#d4edda';
+                msg_Form.style.color = '#155724';
+
+                // Resetar formulário (para efeito de envio)
+                contatoForm.reset();
+
+                // Duração da mensagem
+                setTimeout(() => {
+                    msg_Form.classList.remove('success');
+                    msg_Form.textContent = '';
+                }, 5000);
+            }, 2000);
+        });
+
+        // Bloco para validação do e-mail usado
+        const emailInput = document.getElementById('email');
+        emailInput.addEventListener('blur', () => {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (emailInput.value && !emailRegex.test(emailInput.value)) {
+                emailInput.style.borderColor = '#dc3545';
+            } else {
+                emailInput.style.borderColor = '#e0e0e0';
+            }
+        });
+    </script>
+</body>
+</html>
